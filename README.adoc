@@ -108,8 +108,8 @@ callouts. `just catalog` regenerates its data file from the standard table.
 * `interop/` — URL-resolved cross-validation against KnotTheory.jl / Skein.jl.
 * `examples/` — report CLI, catalog exporter, stdlib static server,
   Axiom.jl bridge.
-* `docs/` — estate governance docs (AsciiDoc) plus the Documenter build
-  (`docs/make.jl`, `docs/src/`).
+* `docs/` — estate governance docs plus the AsciiDoc site sources
+  (`docs/src/`, built with Asciidoctor).
 * `www/public/knot-lab/` — the web laboratory.
 * `.machine_readable/` — descriptiles, contractiles, policies (RSR).
 
