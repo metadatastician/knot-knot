@@ -9,6 +9,10 @@ https://semver.org/spec/v2.0.0.html[Semantic Versioning].
 === [Unreleased]
 
 === Changed
+* Docs build now renders `docs/src/*.adoc` with Asciidoctor
+  (`--failure-level WARN`); Documenter.jl, `docs/make.jl` and
+  `docs/Project.toml` are dropped (owner ruling 2026-12-07). Deploy stays
+  deferred per docs/decisions/0004-docs-build-only.adoc.
 * Standard knot table 5_2..7_7 now pinned from signed KnotAtlas PD codes.
   The Dowker--Thistlethwaite reconstruction (shared with KnotTheory.jl's
   own table data) provably rebuilds the wrong knots beyond 5_1, so every

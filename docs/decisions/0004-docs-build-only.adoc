@@ -10,20 +10,27 @@ Accepted (2026-09-25), minted state.
 == Context
 
 The julia-library archetype ships `julia-docs.yml` wired to
-`julia-actions/julia-docdeploy`. Deployment to `gh-pages` requires a
+`julia-actions/julia-docdeploy`. Deployment to `gh-pages` required a
 `DOCUMENTER_KEY` deploy key (and `deploydocs` in `make.jl`). This repo was
-minted without that secret, and `make.jl` deliberately contains no
+minted without that secret, and `make.jl` deliberately contained no
 `deploydocs` call.
+
+The docs under `docs/src/` are AsciiDoc, which Documenter.jl cannot read
+(it only reads Markdown), so the Documenter build failed on `index.adoc`.
+Owner ruling 2026-12-07: the docs stay in AsciiDoc and are built with
+Asciidoctor; Documenter.jl is dropped.
 
 == Decision
 
-* `docs/make.jl` builds only (no `deploydocs`). The workflow therefore
-  exercises the full Documenter build on every pull request and push to
-  `main` without requiring a secret that does not exist — no silent green,
-  no permanent red.
+* The docs build renders `docs/src/*.adoc` to HTML with Asciidoctor
+  (`--failure-level WARN`, so warnings fail the build) and has no deploy
+  step. The workflow therefore exercises the full build on every pull
+  request and push to `main` without requiring a secret that does not
+  exist — no silent green, no permanent red. `docs/make.jl` and
+  `docs/Project.toml` are removed.
 * `pull_request` is added to the workflow triggers so the docs build gates
   branches, matching the test job's posture.
-* Provisioning the deploy key (and adding `deploydocs`) is recorded in
+* Provisioning the deploy key (and adding a publishing step) is recorded in
   STATE.a2ml `[critical-next-actions]` as an owner task.
 
 == Consequences
