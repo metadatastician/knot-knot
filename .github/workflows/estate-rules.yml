@@ -83,3 +83,22 @@ jobs:
         run: bash tests/workflows/session_contracts_test.sh
       - name: Verify mint cleanup controls
         run: bash tests/workflows/mint_cleanup_test.sh
+
+  arrival-pack:
+    name: Arrival pack matches repository deed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install verified Nickel 1.18.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/nickel-bin"
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location \
+            https://github.com/nickel-lang/nickel/releases/download/1.18.0/nickel-x86_64-linux \
+            --output "$RUNNER_TEMP/nickel-bin/nickel"
+          echo "9cba4dd65ae9915ec61f73033aafcff307a377665a83fd8f530df086763318cb  $RUNNER_TEMP/nickel-bin/nickel" | sha256sum --check --strict
+          chmod +x "$RUNNER_TEMP/nickel-bin/nickel"
+          echo "$RUNNER_TEMP/nickel-bin" >> "$GITHUB_PATH"
+      - name: Verify CLAUDE.md
+        run: bash .machine_readable/arrival-pack/verify.sh
