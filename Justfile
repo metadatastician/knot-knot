@@ -273,10 +273,10 @@ deps-audit:
     @echo "Audit complete"
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# ARRIVAL PACK — agent-facing CLAUDE.md, compiled from a2ml
+# ARRIVAL PACK — agent-facing CLAUDE.md, compiled from the repo deed
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Compile CLAUDE.md (the agent arrival pack) from this repo's a2ml
+# Compile CLAUDE.md (the agent arrival pack) from this repo's deed
 claude-md:
     @bash .machine_readable/arrival-pack/generate.sh
 
@@ -300,7 +300,7 @@ validate-repo-map:
     rm -f "$before"
     echo "repository map: up to date"
 
-# Fail if CLAUDE.md's generated region drifted from a2ml or was hand-edited
+# Fail if CLAUDE.md's generated region drifted from the repo deed or was hand-edited
 validate-claude-md:
     @bash .machine_readable/arrival-pack/verify.sh
 

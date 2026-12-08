@@ -8,13 +8,63 @@
 (repo-deed
   :schema-version "1.0.0"
   :canonical-name "knot-knot"
-  :beholding-chora #u5"estate/chora"
-  :repo-uuid #u5"github.com/metadatastician/knot-knot"
+  :beholding-chora #uuid"0889b37b-defb-831f-973c-e119500db00e"
+  :repo-uuid #uuid"b2ab6255-f3ab-8654-99af-3e65f5097ddf"
+  ; Arrival-pack fields carried over from this repository's own descriptiles.
+  (identity
+    :primary-forge github
+    :owner "metadatastician"
+    :prefixed-name "dx-knot-knot")
+  (clade
+    :primary dx
+    :primary-name "Developer Ecosystem"
+    :secondary (fv)
+    :assigned "2026-09-25"
+    :rationale "Value proposition is a Julia toolkit other science and engineering work builds on — the estate's knot-theory library family (KnotTheory.jl chose dx for the same reason). The applied-mechanics and protistology layers consume the toolkit; they are not an end-user application (ap). The fv secondary records that its core deliverables are correctness-gated mathematical structures (invariants, quandle axioms, skein identities) proven by exhaustive test identities. Assigned by Arena session 2026-09-25 pending owner ratification.")
+  (forges :github "metadatastician/knot-knot")
+  (lineage :type standalone :parent ""
+    :born "2026-09-25" :previous-names ())
+  (status :phase incubating :since "2026-09-25" :present #t)
+  (maturity :level alpha)
+  (ecosystem
+    :project "knot-knot"
+    :ecosystem "hyperpolymath"
+    :position-type "julia-library"
+    :purpose "KnotKnot.jl carries knot theory across the theory-practice divide: the diagram/invariant kernel (Gauss and PD codes, Jones/Alexander-Conway polynomials, quandles, Conway tangle calculus) serves the science side, while the applied layer (elastic-rod mechanics, capstan friction, bend-stress superposition, rope-efficiency prediction, flagellar waveform analysis, kinetoplast catenation) serves engineering and protistology. It is the estate's bridge package between pure knot theory and applied topology."
+    :not ("KnotTheory.jl (the estate's classical diagram/invariant engine; knot-knot bridges it, does not replace it)" "Skein.jl (the estate's skein/storage layer; knot-knot consumes its record format, does not fork it)" "Axiom.jl (the estate's ML/proof framework; knot-knot exports data to it, does not reimplement it)" "a visualiser in the KnotPlot sense — the web laboratory is one output surface, not the product" "a registry package (not in General; resolved by URL or by checkout)")
+    :pipeline-position "application"
+    :chain "KnotTheory.jl / Skein.jl (theory engines) -> knot-knot (bridge + applied science) -> Axiom.jl (learned models, proof export)"
+    :pipeline-notes "knot-knot's diagram kernel is deliberately small and self-contained (stdlib-only) so the applied layers never depend on the registry availability of the theory engines; the interop/ environment connects to KnotTheory.jl and Skein.jl by URL for cross-validation."
+    :coordination "knot-knot is standalone (CLADE lineage); the knot cluster has no hub repo yet")
+  (anchor
+    :schema "hyperpolymath.anchor/1"
+    :repo "metadatastician/knot-knot"
+    :authority "upstream-canonical"
+    :purpose ("Define canonical semantics and policy boundaries for this repository." "Declare what downstream/satellite repos can extend but not redefine." "Provide a stable golden path and invariant contract for release readiness.")
+    (metadata :version "1.0.0"
+      :last-updated "2026-09-25")
+    (identity :project "KnotKnot"
+      :kind "library"
+      :one-sentence "KnotKnot - knot theory across the theory-practice divide: quandles, skein relations, Conway tangle calculus, applied knot mechanics, and protistological topology, in pure Julia."
+      :domain "julia")
+    (semantic-authority :policy "canonical"
+      :owns ("Project semantics and specification" "Invariant definitions and contractiles" "Reference implementation behavior"))
+    (implementation-policy :allowed ("Rust" "Idris2" "Zig" "Scheme" "Shell" "Just" "AsciiDoc" "Markdown")
+      :forbidden ("Node.js" "npm"))
+    (golden-path :smoke-test-command ("just test" "just quality")
+      :success-criteria ("Core tests pass" "Quality gates pass" "No unresolved critical security findings"))
+    (satellite-policy :must-pin-upstream #t :must-declare-authority #t
+      :must-have-anchor #t :must-have-golden-path #t)
+    (semantic-authority-files
+      :language-spec "SPECIFICATION.md"
+      :formal-proofs "docs/proofs/PROOFS.adoc"
+      :type-theory "docs/theory/THEORY.adoc"
+      :algorithms "docs/theory/ALGORITHMS.adoc"))
   (manifest
     :version "0.1.0"
     :last-updated "2026-09-25"
     :project "KnotKnot"
-    :purpose "Canonical RSR (Rhodium Standard Repository) template — governance, CI/CD, machine-readable metadata, ABI/FFI seam and formal-verification scaffolding that hyperpolymath projects are instantiated from."
+    :purpose "KnotKnot.jl carries knot theory across the theory-practice divide: the diagram/invariant kernel (Gauss and PD codes, Jones/Alexander-Conway polynomials, quandles, Conway tangle calculus) serves the science side, while the applied layer (elastic-rod mechanics, capstan friction, bend-stress superposition, rope-efficiency prediction, flagellar waveform analysis, kinetoplast catenation) serves engineering and protistology. It is the estate's bridge package between pure knot theory and applied topology."
     (agent :name CLAUDE :role "proofs, compilers, repo-local implementation, CI/CD, formal verification, Rust/Idris2/Zig")
     (agent :name CHATGPT :role "prose, papers, publication review, standards docs, outreach drafts, letters")
     (agent :name GEMINI :role "estate audits, cross-repo sweeps, long-context triage, pattern detection")
@@ -42,7 +92,9 @@
         (directory :id "automation-unit-forge" :ply 3 :path ".machine_readable/scripts/forge" :description "Internal automation logic for project forge.")
         (directory :id "automation-unit-lifecycle" :ply 3 :path ".machine_readable/scripts/lifecycle" :description "Internal automation logic for project lifecycle.")
         (directory :id "automation-unit-verification" :ply 3 :path ".machine_readable/scripts/verification" :description "Internal automation logic for project verification.")))
-    (directory :id "container-templates" :ply 1 :path "build/container" :version "1.0.0" :description "Container templates for the stapeln container ecosystem. This directory\nprovides Podman-Chainguard-stapeln templates that are customised via\n`just container-init` or `just repo-init` during project bootstrap.\n\nAll files use {{PLACEHOLDER}} tokens that are substituted with project-\nspecific values during initialisation." :purpose "Provide a complete, security-first container deployment story for any\nRSR-compliant repository. The templates cover the full lifecycle:\nbuild, sign, verify, deploy, monitor, and govern." :overview "The stapeln container ecosystem comprises six tools:\n\nselur       — Container orchestration with zero-copy IPC. Reads compose.toml.\ncerro-torre — Verified container packaging (.ctp bundles), Ed25519 signing.\nsvalinn     — Policy-driven edge gateway (auth, rate limits, CORS, trust).\nvordr       — Runtime monitoring (health, crashes, resources, logs).\nrokur       — Secrets management (runtime injection, no baked secrets).\nk9-svc      — Nickel deployment components (Kennel/Yard/Hunt trust levels)."
+    (directory :id "container-templates" :ply 1 :path "build/container" :version "1.0.0" :description "Container templates for the stapeln container ecosystem. This directory\nprovides Podman-Chainguard-stapeln templates that are customised via\n`just container-init` or `just repo-init` during project bootstrap.\n\nAll files use {{PLACEHOLDER}} tokens that are substituted with project-\nspecific values during initialisation."
+      :purpose "Provide a complete, security-first container deployment story for any\nRSR-compliant repository. The templates cover the full lifecycle:\nbuild, sign, verify, deploy, monitor, and govern."
+      :overview "The stapeln container ecosystem comprises six tools:\n\nselur       — Container orchestration with zero-copy IPC. Reads compose.toml.\ncerro-torre — Verified container packaging (.ctp bundles), Ed25519 signing.\nsvalinn     — Policy-driven edge gateway (auth, rate limits, CORS, trust).\nvordr       — Runtime monitoring (health, crashes, resources, logs).\nrokur       — Secrets management (runtime injection, no baked secrets).\nk9-svc      — Nickel deployment components (Kennel/Yard/Hunt trust levels)."
       :context ("https://a2ml.org/ns/v2" "https://stapeln.dev/ns/v1")
       (canonical-locations :build_pipeline "build/container/stapeln/ct-build.sh" :compose "build/container/stapeln/compose.toml" :compose_example "build/container/stapeln/compose.example.toml" :compose_portable "build/container/compose.yaml" :compose_portable_example "build/container/compose.example.yaml" :containerfile "build/container/Containerfile" :containerignore "build/container/.containerignore" :deployment "build/container/stapeln/deploy.k9.ncl" :entrypoint "build/container/entrypoint.sh" :gatekeeper "build/container/stapeln/.gatekeeper.yaml" :just_module "build/just/container.just" :manifest "build/container/stapeln/manifest.toml" :monitoring "build/container/stapeln/vordr.toml" :secrets_gate "build/container/stapeln/rokur.toml")
       :invariants ("Base images MUST be cgr.dev/chainguard/wolfi-base or cgr.dev/chainguard/static" "Container runtime is Podman — never Docker" "Containerfile — never Dockerfile" "All images run as non-root (appuser or project-specific user)" ".ctp bundles are signed with Ed25519 via cerro-torre" "Health endpoints (/health, /ready) must always be public (no auth)")
