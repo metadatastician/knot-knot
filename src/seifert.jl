@@ -96,7 +96,7 @@ function seifert_matrix(d::PlanarDiagram)::Matrix{Int}
         end
     end
 
-    non_tree = [k for k in 1:n if !is_tree[k]]
+    non_tree = [k for k = 1:n if !is_tree[k]]
     g = length(non_tree)
     g == 0 && return Matrix{Int}(undef, 0, 0)
 
@@ -116,8 +116,7 @@ function seifert_matrix(d::PlanarDiagram)::Matrix{Int}
                         (m == i || m == j) && continue
                         ci_m, cj_m, _ = bands[km]
                         same_m =
-                            (ci_m == ci_i && cj_m == cj_i) ||
-                            (ci_m == cj_i && cj_m == ci_i)
+                            (ci_m == ci_i && cj_m == cj_i) || (ci_m == cj_i && cj_m == ci_i)
                         if same_m && ki < km < kj
                             consecutive = false
                             break
@@ -127,8 +126,7 @@ function seifert_matrix(d::PlanarDiagram)::Matrix{Int}
                 end
                 continue
             end
-            shares_circle =
-                ci_i == ci_j || ci_i == cj_j || cj_i == ci_j || cj_i == cj_j
+            shares_circle = ci_i == ci_j || ci_i == cj_j || cj_i == ci_j || cj_i == cj_j
             if shares_circle && ki < kj
                 V[i, j] = si >= 0 ? 1 : -1
             end

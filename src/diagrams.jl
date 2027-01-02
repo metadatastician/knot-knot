@@ -210,7 +210,7 @@ function _slot_graph(d::PlanarDiagram)
         partner[v[2]] = v[1]
     end
     through = zeros(Int, n_slots)
-    for slot in 1:n_slots
+    for slot = 1:n_slots
         pos = mod1(slot, 4)
         through[slot] = slot + (pos == 1 ? 2 : pos == 2 ? 2 : pos == 3 ? -2 : -2)
     end
@@ -231,7 +231,7 @@ function traverse_components(d::PlanarDiagram)::Vector{Vector{Int}}
     g = _slot_graph(d)
     visited = Set{Int}()
     comps = Vector{Int}[]
-    for slot0 in 1:length(g.label)
+    for slot0 = 1:length(g.label)
         slot0 in visited && continue
         arcs = Int[]
         slot = slot0
@@ -261,7 +261,7 @@ a component's orientation flips all of its values.
 function slot_orientation(d::PlanarDiagram)::Vector{Int}
     n_slots = 4 * length(d.crossings)
     isempty(d.crossings) && return Int[]
-    adj = [Int[] for _ in 1:n_slots]
+    adj = [Int[] for _ = 1:n_slots]
     occ = Dict{Int,Vector{Int}}()
     for (i, c) in enumerate(d.crossings)
         for (s, a) in enumerate(c.arcs)
@@ -273,15 +273,15 @@ function slot_orientation(d::PlanarDiagram)::Vector{Int}
         push!(adj[v[1]], v[2])
         push!(adj[v[2]], v[1])
     end
-    for i in 0:(length(d.crossings) - 1)
+    for i = 0:(length(d.crossings)-1)
         b = 4 * i
-        push!(adj[b + 1], b + 3)
-        push!(adj[b + 3], b + 1)
-        push!(adj[b + 2], b + 4)
-        push!(adj[b + 4], b + 2)
+        push!(adj[b+1], b + 3)
+        push!(adj[b+3], b + 1)
+        push!(adj[b+2], b + 4)
+        push!(adj[b+4], b + 2)
     end
     color = fill(-1, n_slots)
-    for s0 in 1:n_slots
+    for s0 = 1:n_slots
         color[s0] != -1 && continue
         color[s0] = 1
         stack = [s0]

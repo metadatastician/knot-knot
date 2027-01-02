@@ -64,14 +64,14 @@ function curvature_profile(rod::Rod)::Vector{Float64}
     pts = rod.points
     n = length(pts)
     kappa = zeros(Float64, n)
-    for i in 2:(n - 1)
-        v = _scale(0.5, _sub(pts[i + 1], pts[i - 1]))
-        a = _sub(_add(pts[i + 1], pts[i - 1]), _scale(2.0, pts[i]))
+    for i = 2:(n-1)
+        v = _scale(0.5, _sub(pts[i+1], pts[i-1]))
+        a = _sub(_add(pts[i+1], pts[i-1]), _scale(2.0, pts[i]))
         vlen = _norm(v)
         kappa[i] = vlen > 1e-12 ? _norm(_cross(v, a)) / vlen^3 : 0.0
     end
     kappa[1] = kappa[2]
-    kappa[n] = kappa[n - 1]
+    kappa[n] = kappa[n-1]
     kappa
 end
 
@@ -81,7 +81,7 @@ end
 Length of each of the `n-1` centreline segments.
 """
 function segment_lengths(rod::Rod)::Vector{Float64}
-    [_norm(_sub(rod.points[i + 1], rod.points[i])) for i in 1:(length(rod.points) - 1)]
+    [_norm(_sub(rod.points[i+1], rod.points[i])) for i = 1:(length(rod.points)-1)]
 end
 
 """
@@ -103,7 +103,7 @@ function bending_energy(rod::Rod)::Float64
     inertia = pi * rod.diameter^4 / 64.0
     acc = 0.0
     for i in eachindex(segs)
-        kbar = 0.5 * (kappa[i] + kappa[i + 1])
+        kbar = 0.5 * (kappa[i] + kappa[i+1])
         acc += 0.5 * rod.youngs_mpa * inertia * kbar^2 * segs[i]
     end
     acc
@@ -129,12 +129,12 @@ function capstan_tensions(
     tensions = zeros(Float64, n)
     theta = 0.0
     tensions[1] = applied_force
-    for i in 2:n
-        if in_core[i] && in_core[i - 1]
-            t1 = _sub(rod.points[i], rod.points[i - 1])
+    for i = 2:n
+        if in_core[i] && in_core[i-1]
+            t1 = _sub(rod.points[i], rod.points[i-1])
             l1 = _norm(t1)
             if i + 1 <= n
-                t2 = _sub(rod.points[i + 1], rod.points[i])
+                t2 = _sub(rod.points[i+1], rod.points[i])
                 l2 = _norm(t2)
                 if l1 > 1e-12 && l2 > 1e-12
                     c = clamp(_dot(t1, t2) / (l1 * l2), -1.0, 1.0)
@@ -228,7 +228,7 @@ and skews the quadrature.
 """
 function _closed_segments(points::Vector{NTuple{3,Float64}})::Vector{Float64}
     n = length(points)
-    [_norm(_sub(points[mod1(i + 1, n)], points[i])) for i in 1:n]
+    [_norm(_sub(points[mod1(i + 1, n)], points[i])) for i = 1:n]
 end
 
 """
@@ -267,7 +267,7 @@ function writhe_of(points::Vector{NTuple{3,Float64}})::Float64
     n >= 4 || return 0.0
     segs = _closed_segments(points)
     acc = 0.0
-    for i in 1:n, j in 1:n
+    for i = 1:n, j = 1:n
         gap = abs(i - j)
         (gap <= 1 || gap >= n - 1) && continue
         ti = _unit_tangent(points, i)
@@ -300,7 +300,7 @@ function linking_of(
     segs_a = _closed_segments(curve_a)
     segs_b = _closed_segments(curve_b)
     acc = 0.0
-    for i in 1:na, j in 1:nb
+    for i = 1:na, j = 1:nb
         ti = _unit_tangent(curve_a, i)
         tj = _unit_tangent(curve_b, j)
         (ti != (0.0, 0.0, 0.0) && tj != (0.0, 0.0, 0.0)) || continue
@@ -334,7 +334,7 @@ function calugareanu_check(
     cy = sum(p[2] for p in points) / n
     cz = sum(p[3] for p in points) / n
     edge = Vector{NTuple{3,Float64}}(undef, n)
-    for i in 1:n
+    for i = 1:n
         p = points[i]
         u = (p[1] - cx, p[2] - cy, p[3] - cz)
         un = _norm(u)

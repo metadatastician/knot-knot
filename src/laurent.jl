@@ -73,7 +73,7 @@ Base.:(-)(a::LaurentPoly)::LaurentPoly = LaurentPoly(Dict(e => -c for (e, c) in 
 function Base.:(*)(a::LaurentPoly, b::LaurentPoly)::LaurentPoly
     r = Dict{Int,Int}()
     for (ea, ca) in a, (eb, cb) in b
-        r[ea + eb] = get(r, ea + eb, 0) + ca * cb
+        r[ea+eb] = get(r, ea + eb, 0) + ca * cb
     end
     _lp_trim!(LaurentPoly(r))
 end
@@ -92,7 +92,7 @@ function lp_pow(p::LaurentPoly, n::Integer)::LaurentPoly
     n >= 0 || error("lp_pow: negative powers need division, not representable here")
     n == 0 && return LaurentPoly(0 => 1)
     r = LaurentPoly(0 => 1)
-    for _ in 1:n
+    for _ = 1:n
         r = r * p
     end
     r

@@ -54,7 +54,7 @@ function braid_closure(b::Braid)::PlanarDiagram
 
     for (i, sgn) in b.generators
         in_i = current_arc[i]
-        in_i1 = current_arc[i + 1]
+        in_i1 = current_arc[i+1]
         out_i = next_arc
         out_i1 = next_arc + 1
         next_arc += 2
@@ -71,16 +71,17 @@ function braid_closure(b::Braid)::PlanarDiagram
             push!(crossings, Crossing((in_i, out_i, out_i1, in_i1), -1))
         end
         current_arc[i] = out_i
-        current_arc[i + 1] = out_i1
+        current_arc[i+1] = out_i1
     end
 
     rename = Dict{Int,Int}()
-    for k in 1:n_strands
+    for k = 1:n_strands
         current_arc[k] != k && (rename[current_arc[k]] = k)
     end
     if !isempty(rename)
         crossings = Crossing[
-            Crossing(ntuple(j -> get(rename, c.arcs[j], c.arcs[j]), 4), c.sign) for c in crossings
+            Crossing(ntuple(j -> get(rename, c.arcs[j], c.arcs[j]), 4), c.sign) for
+            c in crossings
         ]
     end
     PlanarDiagram(crossings, Vector{Vector{Int}}())

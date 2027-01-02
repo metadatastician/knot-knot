@@ -39,7 +39,7 @@ jobs:
             using Pkg
             Pkg.add("JuliaFormatter")
             using JuliaFormatter
-            files = filter(isfile, Iterators.flatten((
+            files = Iterators.filter(isfile, Iterators.flatten((
                 [joinpath("src", x) for x in readdir("src")],
                 [joinpath("test", x) for x in readdir("test") if x != "cases"],
                 [joinpath("test", "cases", x) for x in readdir(joinpath("test", "cases"))],
@@ -47,7 +47,7 @@ jobs:
             bad = String[]
             for f in files
                 text = read(f, String)
-                formatted = JuliaFormatter.format_string(text)
+                formatted = JuliaFormatter.format_text(text)
                 if text != formatted
                     push!(bad, f)
                 end
@@ -60,7 +60,7 @@ jobs:
             # UI and through the annotations API, so the fix is mechanical.
             # The gate itself is unchanged: any unformatted file still fails.
             for f in bad
-                formatted = JuliaFormatter.format_string(read(f, String))
+                formatted = JuliaFormatter.format_text(read(f, String))
                 if length(formatted) > 20000
                     formatted = formatted[1:20000] * "\n… (truncated)"
                 end

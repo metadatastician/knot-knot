@@ -37,11 +37,7 @@ struct KnotEntry
 end
 
 const _TREFOIL_PD = PlanarDiagram(
-    [
-        Crossing((1, 4, 2, 5), 1),
-        Crossing((3, 6, 4, 1), 1),
-        Crossing((5, 2, 6, 3), 1),
-    ],
+    [Crossing((1, 4, 2, 5), 1), Crossing((3, 6, 4, 1), 1), Crossing((5, 2, 6, 3), 1)],
     Vector{Vector{Int}}(),
 )
 
@@ -218,7 +214,7 @@ function _dt_to_signed_gauss(code::Vector{Int})::Vector{Int}
     n = length(code)
     n == 0 && return Int[]
     gauss = zeros(Int, 2n)
-    for i in 1:n
+    for i = 1:n
         odd_pos = 2i - 1
         even_pos = abs(code[i])
         1 <= even_pos <= 2n || error("invalid DT entry $(code[i])")
@@ -247,7 +243,7 @@ function _signed_gauss_to_pd(code::Vector{Int})::PlanarDiagram
         push!(get!(pos, abs(t), Int[]), p)
     end
     entries = Vector{NTuple{5,Int}}()
-    for i in 1:n
+    for i = 1:n
         p1, p2 = pos[i]
         t1, t2 = code[p1], code[p2]
         over_pos, under_pos = if t1 > 0 && t2 < 0

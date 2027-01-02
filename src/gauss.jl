@@ -48,7 +48,7 @@ function gauss_word(d::PlanarDiagram)::GaussWord
     visited = Set{Int}()
     visits = GaussVisit[]
     ranges = UnitRange{Int}[]
-    for slot0 in 1:length(g.label)
+    for slot0 = 1:length(g.label)
         slot0 in visited && continue
         lo = length(visits) + 1
         slot = slot0

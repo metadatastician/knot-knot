@@ -34,8 +34,8 @@ the dihedral quandles R3 and R5.
 """
 function conway_suite(d::PlanarDiagram; name::String = "")::ConwaySuiteReport
     colorings = Pair{String,Int}[
-        "R3" => coloring_count(d, dihedral_quandle(3)),
-        "R5" => coloring_count(d, dihedral_quandle(5)),
+        "R3"=>coloring_count(d, dihedral_quandle(3)),
+        "R5"=>coloring_count(d, dihedral_quandle(5)),
     ]
     ConwaySuiteReport(
         name,

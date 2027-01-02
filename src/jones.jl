@@ -26,9 +26,11 @@ it by ``-A^{\\pm 3}``. Exponential in the crossing number (bounded by
 function bracket_polynomial(d::PlanarDiagram)::LaurentPoly
     n = length(d.crossings)
     n == 0 && return LaurentPoly(0 => 1)
-    n > MAX_BRACKET_CROSSINGS && throw(ArgumentError(
-        "bracket state sum limited to $MAX_BRACKET_CROSSINGS crossings (got $n)",
-    ))
+    n > MAX_BRACKET_CROSSINGS && throw(
+        ArgumentError(
+            "bracket state sum limited to $MAX_BRACKET_CROSSINGS crossings (got $n)",
+        ),
+    )
 
     pos = arc_positions(d)
     pairs = Tuple{Int,Int}[]
@@ -64,11 +66,11 @@ function bracket_polynomial(d::PlanarDiagram)::LaurentPoly
         if idx > n
             loops = count_loops(state_pairs)
             poly = LaurentPoly(0 => 1)
-            for _ in 1:(loops - 1)
+            for _ = 1:(loops-1)
                 nxt = LaurentPoly()
                 for (e, c) in poly
-                    nxt[e + 2] = get(nxt, e + 2, 0) - c
-                    nxt[e - 2] = get(nxt, e - 2, 0) - c
+                    nxt[e+2] = get(nxt, e + 2, 0) - c
+                    nxt[e-2] = get(nxt, e - 2, 0) - c
                 end
                 poly = nxt
             end
@@ -81,10 +83,10 @@ function bracket_polynomial(d::PlanarDiagram)::LaurentPoly
         pb = expand(idx + 1, b_pairs)
         r = LaurentPoly()
         for (e, c) in pa
-            r[e + 1] = get(r, e + 1, 0) + c
+            r[e+1] = get(r, e + 1, 0) + c
         end
         for (e, c) in pb
-            r[e - 1] = get(r, e - 1, 0) + c
+            r[e-1] = get(r, e - 1, 0) + c
         end
         r
     end

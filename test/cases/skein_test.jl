@@ -2,14 +2,14 @@
 
 @testset "skein — Conway relation holds on the trefoil" begin
     d = standard_knot("3_1").pd
-    for i in 1:3
+    for i = 1:3
         @test iszero(verify_conway_skein(d, i))
     end
 end
 
 @testset "skein — Conway relation holds on the figure-eight" begin
     d = standard_knot("4_1").pd
-    for i in 1:4
+    for i = 1:4
         @test iszero(verify_conway_skein(d, i))
     end
 end
