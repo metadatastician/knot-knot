@@ -38,13 +38,13 @@ Check the three quandle axioms against the Cayley table.
 function is_quandle(q::Quandle)::Bool
     n = length(q)
     size(q.table) == (n, n) || return false
-    for x in 1:n
+    for x = 1:n
         q.table[x, x] == x || return false
     end
-    for y in 1:n
-        sort([q.table[x, y] for x in 1:n]) == collect(1:n) || return false
+    for y = 1:n
+        sort([q.table[x, y] for x = 1:n]) == collect(1:n) || return false
     end
-    for x in 1:n, y in 1:n, z in 1:n
+    for x = 1:n, y = 1:n, z = 1:n
         q.table[q.table[x, y], z] == q.table[q.table[x, z], q.table[y, z]] || return false
     end
     true
@@ -60,7 +60,7 @@ classical tricolourability.
 function dihedral_quandle(p::Int)::Quandle
     p >= 1 || error("dihedral_quandle: p must be positive")
     table = Matrix{Int}(undef, p, p)
-    for x in 1:p, y in 1:p
+    for x = 1:p, y = 1:p
         table[x, y] = mod(2(y - 1) - (x - 1), p) + 1
     end
     Quandle(table)
@@ -75,7 +75,7 @@ t x + (1 - t) y \\pmod n``. A quandle for every unit `t` mod `n`.
 function alexander_quandle(n::Int, t::Int)::Quandle
     n >= 1 || error("alexander_quandle: n must be positive")
     table = Matrix{Int}(undef, n, n)
-    for x in 1:n, y in 1:n
+    for x = 1:n, y = 1:n
         table[x, y] = mod(t * (x - 1) + (1 - t) * (y - 1), n) + 1
     end
     Quandle(table)
@@ -98,7 +98,7 @@ function fundamental_relations(d::PlanarDiagram)::Vector{Tuple{Int,Int,Int,Int}}
     for (i, c) in enumerate(d.crossings)
         a, b, cc, dd = c.arcs
         base = 4 * (i - 1)
-        x, z = orient[base + 1] == 1 ? (gen_map[a], gen_map[cc]) : (gen_map[cc], gen_map[a])
+        x, z = orient[base+1] == 1 ? (gen_map[a], gen_map[cc]) : (gen_map[cc], gen_map[a])
         push!(rels, (x, gen_map[dd], z, c.sign))
     end
     rels
@@ -106,7 +106,7 @@ end
 
 # Solve z = x |> y for x, using column-bijectivity of the Cayley table.
 function _inv_operate(q::Quandle, z::Int, y::Int)::Int
-    for x in 1:length(q)
+    for x = 1:length(q)
         q.table[x, y] == z && return x
     end
     error("quandle table violates right-invertibility")
@@ -134,7 +134,8 @@ function coloring_count(d::PlanarDiagram, q::Quandle)::Int
             if sgn >= 0
                 q.table[assignment[x], assignment[y]] == assignment[z] || return false
             else
-                _inv_operate(q, assignment[z], assignment[y]) == assignment[x] || return false
+                _inv_operate(q, assignment[z], assignment[y]) == assignment[x] ||
+                    return false
             end
         end
         true
@@ -145,7 +146,7 @@ function coloring_count(d::PlanarDiagram, q::Quandle)::Int
             count += 1
             return
         end
-        for v in 1:length(q)
+        for v = 1:length(q)
             assignment[depth] = v
             if ok_at_depth(depth)
                 backtrack(depth + 1)

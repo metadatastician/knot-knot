@@ -19,7 +19,7 @@
     # Skein-format Gauss code: every crossing appears once + and once -.
     code = skein_gauss_code(tre.pd)
     @test length(code) == 6
-    for k in 1:3
+    for k = 1:3
         @test count(x -> x == k, code) == 1
         @test count(x -> x == -k, code) == 1
     end

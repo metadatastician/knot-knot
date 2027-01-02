@@ -22,7 +22,7 @@ end
 
 @testset "protistology — beat cycle" begin
     loads = Float64[]
-    for k in 0:7
+    for k = 0:7
         frame = flagellum(:planar; phase = 2.0 * pi * k / 8)
         push!(loads, beat_summary(frame).bending_load)
     end
@@ -35,8 +35,8 @@ end
     chain = kinetoplast_chain(4)
     @test length(chain) == 4
     m = linking_matrix(chain)
-    for i in 1:3
-        @test abs(abs(m[i, i + 1]) - 1.0) < 0.05
+    for i = 1:3
+        @test abs(abs(m[i, i+1]) - 1.0) < 0.05
     end
     @test abs(m[1, 3]) < 0.05
     @test abs(m[2, 4]) < 0.05

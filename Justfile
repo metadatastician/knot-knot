@@ -210,11 +210,11 @@ fix: fmt
 
 # Format all source files [reversible: git checkout]
 fmt:
-    julia -e 'using Pkg; Pkg.add(name="JuliaFormatter", version="1"); using JuliaFormatter; format(["src", "test"])'
+    julia -e 'using Pkg; Pkg.add(name="JuliaFormatter", version="2"); using JuliaFormatter; format(["src", "test"])'
 
 # Check formatting without changes (mirrors the julia-ci.yml fmt job)
 fmt-check:
-    julia -e 'using Pkg; Pkg.add(name="JuliaFormatter", version="1"); using JuliaFormatter; ok = format(["src", "test"]; overwrite=false, verbose=true); ok || exit(1)'
+    julia -e 'using Pkg; Pkg.add(name="JuliaFormatter", version="2"); using JuliaFormatter; ok = format(["src", "test"]; overwrite=false, verbose=true); ok || exit(1)'
 
 # Run static analysis (JET; mirrors the julia-ci.yml jet job)
 lint:

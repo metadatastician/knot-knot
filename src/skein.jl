@@ -31,7 +31,7 @@ function switch_crossing(d::PlanarDiagram, index::Int, sign::Int)::PlanarDiagram
         orient = slot_orientation(d)
         base = 4 * (index - 1)
         a, b, c, dd = target.arcs
-        new_arcs = orient[base + 2] == 1 ? (b, c, dd, a) : (dd, a, b, c)
+        new_arcs = orient[base+2] == 1 ? (b, c, dd, a) : (dd, a, b, c)
         crossings[index] = Crossing(new_arcs, sign)
     end
     PlanarDiagram(crossings, d.components)
@@ -52,8 +52,8 @@ function smooth_crossing(d::PlanarDiagram, index::Int)::PlanarDiagram
     a, b, c, dd = target.arcs
     orient = slot_orientation(d)
     base = 4 * (index - 1)
-    u_in, u_out = orient[base + 1] == 1 ? (a, c) : (c, a)
-    o_in, o_out = orient[base + 2] == 1 ? (b, dd) : (dd, b)
+    u_in, u_out = orient[base+1] == 1 ? (a, c) : (c, a)
+    o_in, o_out = orient[base+2] == 1 ? (b, dd) : (dd, b)
     pairs = [(u_in, o_out), (o_in, u_out)]
 
     all_arcs = arcs_of(d)
@@ -82,11 +82,7 @@ end
 The skein triple `(L_plus, L_minus, L_zero)` at crossing `index`.
 """
 function skein_triple(d::PlanarDiagram, index::Int)
-    (
-        switch_crossing(d, index, 1),
-        switch_crossing(d, index, -1),
-        smooth_crossing(d, index),
-    )
+    (switch_crossing(d, index, 1), switch_crossing(d, index, -1), smooth_crossing(d, index))
 end
 
 """

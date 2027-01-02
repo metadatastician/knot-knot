@@ -4,9 +4,9 @@
     a = LaurentPoly(0 => 1, 1 => 2)
     b = LaurentPoly(-1 => 1, 1 => -2)
     @test haskey(a + b, 0)
-    @test (a + b)[0] == 1
+    @test (a+b)[0] == 1
     @test !haskey(a + b, 1)
-    @test (a * b)[0] == 2
+    @test (a*b)[0] == 2
     @test lp_pow(LaurentPoly(1 => 1), 3) == LaurentPoly(3 => 1)
     @test lp_shift(a, -2) == LaurentPoly(-2 => 1, -1 => 2)
     @test lp_eval(LaurentPoly(-1 => 1, 1 => 1), 2) == 2 + 1 // 2

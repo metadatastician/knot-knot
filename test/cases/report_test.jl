@@ -44,7 +44,7 @@ end
     @test jones_polynomial(d2) == jones_polynomial(d)
     # Skein-format Gauss code is well formed: each label once over, once under.
     code = skein_gauss_code(d)
-    for k in 1:3
+    for k = 1:3
         @test count(v -> v == k, code) == 1
         @test count(v -> v == -k, code) == 1
     end
