@@ -28,6 +28,11 @@ end
     rec = export_knot_record(conway_suite("3_1"); gauss = [1, -2, 3, -1, 2, -3])
     @test rec["crossing_number"] == 3
     @test occursin(":", rec["jones_polynomial"])
+    @test to_json_string(Dict{String,Any}("a" => Any[1, true, nothing, "x"])) ==
+          "{\"a\": [1, true, null, \"x\"]}"
+    @test_throws ArgumentError to_json_string(missing)
+    @test_throws ArgumentError to_json_string(r"x")
+    @test_throws ArgumentError to_json_string(Dict{String,Any}("a" => missing))
 end
 
 @testset "report — KnotTheory dict round-trip" begin

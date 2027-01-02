@@ -32,6 +32,13 @@ struct Rod
     youngs_mpa::Float64
     uts_mpa::Float64
     friction::Float64
+    Rod(
+        points::Vector{NTuple{3,Float64}},
+        diameter::Float64,
+        youngs_mpa::Float64,
+        uts_mpa::Float64,
+        friction::Float64,
+    ) = new(points, diameter, youngs_mpa, uts_mpa, friction)
 end
 
 function Rod(

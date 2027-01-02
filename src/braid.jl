@@ -17,6 +17,7 @@ and -1 for ``\\sigma_i^{-1}``.
 """
 struct Braid
     generators::Vector{Tuple{Int,Int}}
+    Braid(generators::Vector{Tuple{Int,Int}}) = new(generators)
 end
 
 """

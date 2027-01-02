@@ -29,6 +29,8 @@ of arc labels by link component. For knots `components` may be empty.
 struct PlanarDiagram
     crossings::Vector{Crossing}
     components::Vector{Vector{Int}}
+    PlanarDiagram(crossings::Vector{Crossing}, components::Vector{Vector{Int}}) =
+        new(crossings, components)
 end
 
 """

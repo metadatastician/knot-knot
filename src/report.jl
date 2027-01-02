@@ -23,6 +23,31 @@ struct ConwaySuiteReport
     genus::Int
     seifert_circles::Int
     colorings::Vector{Pair{String,Int}}
+    ConwaySuiteReport(
+        name::String,
+        crossings::Int,
+        writhe::Int,
+        jones::LaurentPoly,
+        alexander::LaurentPoly,
+        conway::LaurentPoly,
+        determinant::Int,
+        signature::Int,
+        genus::Int,
+        seifert_circles::Int,
+        colorings::Vector{Pair{String,Int}},
+    ) = new(
+        name,
+        crossings,
+        writhe,
+        jones,
+        alexander,
+        conway,
+        determinant,
+        signature,
+        genus,
+        seifert_circles,
+        colorings,
+    )
 end
 
 """

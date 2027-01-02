@@ -33,6 +33,8 @@ component cycles, together with the index ranges of each component in
 struct GaussWord
     visits::Vector{GaussVisit}
     components::Vector{UnitRange{Int}}
+    GaussWord(visits::Vector{GaussVisit}, components::Vector{UnitRange{Int}}) =
+        new(visits, components)
 end
 
 """
