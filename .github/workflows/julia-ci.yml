@@ -99,7 +99,7 @@ jobs:
 
   test:
     name: Test (Test + Aqua)
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     permissions:
       contents: read
     strategy:
@@ -108,8 +108,15 @@ jobs:
         # The [compat] floor IS tested — an untested floor is an unproven
         # floor (measured estate gap: Axiology-class repos declare julia 1.9
         # but test 1.10/1.11 only).
-        julia: ["1.9", "1"]
-        os: [ubuntu-latest]
+        # Julia 1.9 cannot load libopenlibm on ubuntu-latest (24.04):
+        # "cannot enable executable stack as shared object requires".
+        # The 1.9 floor lane therefore runs on ubuntu-22.04; the current
+        # release lane stays on ubuntu-latest. The floor is not dropped.
+        include:
+          - julia: "1.9"
+            os: ubuntu-22.04
+          - julia: "1"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: julia-actions/setup-julia@v3.0.3
