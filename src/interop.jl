@@ -36,15 +36,22 @@ _json_value(x::Integer)::String = string(x)
 _json_value(x::AbstractFloat)::String = isfinite(x) ? repr(x) : "null"
 _json_value(::Nothing)::String = "null"
 
-function _json_value(v::Vector)::String
+function _json_value(v::Vector{T})::String where {T}
     "[" * join([_json_value(x) for x in v], ", ") * "]"
 end
 
-function _json_value(d::Dict{String})::String
-    kvs = sort(collect(d); by = first)
-    pairs = ["\"" * _json_escape(k) * "\": " * _json_value(v) for (k, v) in kvs]
+function _json_value(d::Dict{String,V})::String where {V}
+    pairs = String[]
+    for k in sort(collect(keys(d)))
+        value::String = _json_value(d[k])
+        push!(pairs, "\"" * _json_escape(k) * "\": " * value)
+    end
     "{" * join(pairs, ", ") * "}"
 end
+
+# Fail loudly at the JSON boundary: unsupported values (for example
+# `missing` or a `Regex`) must not be silently inferred or converted.
+_json_value(x)::String = throw(ArgumentError("unsupported JSON value of type $(typeof(x))"))
 
 """
     to_json_string(x) -> String
