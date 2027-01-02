@@ -88,8 +88,8 @@ jobs:
           julia --project=. -e '
             using Pkg
             Pkg.add("JET")
-            using JET
-            JET.test_package(path=".", julia_version="1")' 2>&1 | tee "$RUNNER_TEMP/jet.log"
+            using JET, KnotKnot
+            JET.test_package(KnotKnot)' 2>&1 | tee "$RUNNER_TEMP/jet.log"
           code=${PIPESTATUS[0]}
           if [ "$code" -ne 0 ]; then
             msg="$(tail -n 80 "$RUNNER_TEMP/jet.log" | sed -e "s/%/%25/g" -e ":a" -e "N" -e "\$!ba" -e "s/\n/%0A/g")"
