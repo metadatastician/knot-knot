@@ -2,7 +2,7 @@
 
 function _circle(radius::Float64, samples::Int)
     pts = Vector{NTuple{3,Float64}}(undef, samples)
-    for i in 1:samples
+    for i = 1:samples
         ang = 2.0 * pi * (i - 1) / samples
         pts[i] = (radius * cos(ang), radius * sin(ang), 0.0)
     end
@@ -12,7 +12,7 @@ end
 function _torus_curve(samples::Int, major::Float64 = 2.0)
     # A closed (2,3)-torus curve: a trefoil-shaped space curve.
     pts = Vector{NTuple{3,Float64}}(undef, samples)
-    for i in 1:samples
+    for i = 1:samples
         a = 2.0 * pi * (i - 1) / samples
         r = major + cos(3.0 * a)
         pts[i] = (r * cos(2.0 * a), r * sin(2.0 * a), sin(3.0 * a))
@@ -24,7 +24,7 @@ function _hopf_pair(samples::Int)
     # Unit circle in the xy-plane plus a smaller circle through its interior.
     c1 = _circle(1.0, samples)
     c2 = Vector{NTuple{3,Float64}}(undef, samples)
-    for i in 1:samples
+    for i = 1:samples
         ang = 2.0 * pi * (i - 1) / samples
         c2[i] = (1.0 + 0.4 * cos(ang), 0.0, 0.4 * sin(ang))
     end
@@ -35,12 +35,12 @@ end
     r = 10.0
     rod = Rod(_circle(r, 240); diameter = 1.0, youngs_mpa = 1000.0, uts_mpa = 500.0)
     kappa = curvature_profile(rod)
-    interior = kappa[3:(end - 2)]
+    interior = kappa[3:(end-2)]
     @test all(abs(k - 1 / r) < 0.01 for k in interior)
 end
 
 @testset "mechanics — straight rod carries pure axial stress" begin
-    pts = [(Float64(x), 0.0, 0.0) for x in 0:50]
+    pts = [(Float64(x), 0.0, 0.0) for x = 0:50]
     rod = Rod(pts; diameter = 2.0, youngs_mpa = 3500.0, uts_mpa = 850.0)
     area = pi * 1.0^2
     sigma = stress_profile(rod, 100.0)
@@ -56,7 +56,7 @@ end
 @testset "mechanics — capstan decay through a curved core" begin
     # S-curve: a curved core in the middle, straight tails.
     pts = Vector{NTuple{3,Float64}}()
-    for x in 0:60
+    for x = 0:60
         y = 8.0 * sin(2.0 * pi * x / 40.0)
         push!(pts, (Float64(x), y, 0.0))
     end
@@ -78,7 +78,7 @@ end
     # Positive Hopf pair: linking number +1.
     c1 = _circle(1.0, 120)
     c2 = Vector{NTuple{3,Float64}}(undef, 120)
-    for i in 1:120
+    for i = 1:120
         ang = 2.0 * pi * (i - 1) / 120
         c2[i] = (1.0 + 0.4 * cos(ang), 0.0, 0.4 * sin(ang))
     end

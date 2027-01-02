@@ -63,7 +63,7 @@ Evaluate the continued fraction `[a1, ..., an]` right-to-left:
 function continued_fraction(terms::Vector{Int})::Rational{Int}
     isempty(terms) && return 0 // 1
     acc = Rational{Int}(terms[end])
-    for k in (length(terms) - 1):-1:1
+    for k = (length(terms)-1):-1:1
         acc == 0 && error("continued fraction has a zero tail value")
         acc = terms[k] + 1 // acc
     end

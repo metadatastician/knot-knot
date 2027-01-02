@@ -32,7 +32,7 @@ function flagellum(
     samples >= 3 || error("flagellum: need at least 3 samples")
     wavelength > 0 || error("flagellum: wavelength must be positive")
     pts = Vector{NTuple{3,Float64}}(undef, samples)
-    for i in 1:samples
+    for i = 1:samples
         s = length * (i - 1) / (samples - 1)
         if kind == :planar
             y = amplitude * sin(2.0 * pi * s / wavelength + phase)
@@ -66,7 +66,7 @@ function beat_summary(points::Vector{NTuple{3,Float64}})
     total_k = 0.0
     bend_load = 0.0
     for i in eachindex(segs)
-        kbar = 0.5 * (kappa[i] + kappa[i + 1])
+        kbar = 0.5 * (kappa[i] + kappa[i+1])
         total_k += kbar * segs[i]
         bend_load += kbar^2 * segs[i]
     end
@@ -97,10 +97,10 @@ function kinetoplast_chain(
 )::Vector{Vector{NTuple{3,Float64}}}
     count >= 1 || error("kinetoplast_chain: count must be >= 1")
     chain = Vector{Vector{NTuple{3,Float64}}}(undef, count)
-    for i in 1:count
+    for i = 1:count
         ring = Vector{NTuple{3,Float64}}(undef, samples)
         cx = (i - 1) * spacing
-        for j in 1:samples
+        for j = 1:samples
             ang = 2.0 * pi * (j - 1) / samples
             if isodd(i)
                 ring[j] = (cx + circle_radius * cos(ang), circle_radius * sin(ang), 0.0)
@@ -121,7 +121,7 @@ Pairwise Gauss-integral linking numbers for a collection of closed curves.
 function linking_matrix(rings::Vector{Vector{NTuple{3,Float64}}})::Matrix{Float64}
     n = length(rings)
     m = zeros(Float64, n, n)
-    for i in 1:n, j in (i + 1):n
+    for i = 1:n, j = (i+1):n
         lk = linking_of(rings[i], rings[j])
         m[i, j] = lk
         m[j, i] = lk
@@ -142,7 +142,7 @@ function protistology_report(;
     beat_phases::Int = 8,
     chain_rings::Int = 4,
 )
-    phases = [2.0 * pi * k / beat_phases for k in 0:(beat_phases - 1)]
+    phases = [2.0 * pi * k / beat_phases for k = 0:(beat_phases-1)]
     loads = Float64[]
     for ph in phases
         frame = flagellum(beat_kind; phase = ph)

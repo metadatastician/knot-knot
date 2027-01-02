@@ -57,7 +57,7 @@ function _vec_mul(a::Vector{Int}, b::Vector{Int})::Vector{Int}
     (isempty(a) || isempty(b)) && return Int[]
     r = zeros(Int, length(a) + length(b) - 1)
     for i in eachindex(a), j in eachindex(b)
-        r[i + j - 1] += a[i] * b[j]
+        r[i+j-1] += a[i] * b[j]
     end
     _vec_trim(r)
 end
@@ -70,15 +70,15 @@ function _vec_divexact(a::Vector{Int}, b::Vector{Int})::Vector{Int}
     q = zeros(Int, length(a) - length(b) + 1)
     work = copy(a)
     lead = b[end]
-    for k in (length(q) - 1):-1:0
+    for k = (length(q)-1):-1:0
         isempty(work) && break
         idx = k + deg_b + 1  # 1-based position of the t^(k + deg_b) term
         idx > length(work) && continue  # no term to cancel at this degree
         coeff = div(work[idx], lead)
         coeff == 0 && continue
-        q[k + 1] = coeff
+        q[k+1] = coeff
         for j in eachindex(b)
-            work[k + j] -= coeff * b[j]
+            work[k+j] -= coeff * b[j]
         end
         work = _vec_trim(work)
     end
@@ -96,14 +96,14 @@ end
 # Bareiss fraction-free elimination over Z[t].
 function _poly_det_bareiss(M::Matrix{Vector{Int}}, n::Int)::Vector{Int}
     A = Matrix{Vector{Int}}(undef, n, n)
-    for i in 1:n, j in 1:n
+    for i = 1:n, j = 1:n
         A[i, j] = _vec_trim(M[i, j])
     end
     sgn = 1
     prev = [1]
-    for k in 1:(n - 1)
+    for k = 1:(n-1)
         piv = 0
-        for r in k:n
+        for r = k:n
             if !isempty(A[r, k])
                 piv = r
                 break
@@ -111,13 +111,13 @@ function _poly_det_bareiss(M::Matrix{Vector{Int}}, n::Int)::Vector{Int}
         end
         piv == 0 && return Int[]
         if piv != k
-            for c in 1:n
+            for c = 1:n
                 A[k, c], A[piv, c] = A[piv, c], A[k, c]
             end
             sgn = -sgn
         end
-        for i in (k + 1):n
-            for j in (k + 1):n
+        for i = (k+1):n
+            for j = (k+1):n
                 num = _vec_sub(_vec_mul(A[k, k], A[i, j]), _vec_mul(A[i, k], A[k, j]))
                 A[i, j] = _vec_divexact(num, prev)
             end
@@ -145,14 +145,14 @@ function alexander_polynomial(d::PlanarDiagram)::LaurentPoly
     n_gens == 0 && return LaurentPoly(0 => 1)
 
     o = slot_orientation(d)
-    M = [LaurentPoly() for _ in 1:n, _ in 1:n_gens]
+    M = [LaurentPoly() for _ = 1:n, _ = 1:n_gens]
     for (i, c) in enumerate(d.crossings)
         a, _, cc, dd = c.arcs
         ga = gen_map[a]
         gc = gen_map[cc]
         gover = gen_map[dd]
         # k = +1 when the over-strand enters through slot d, -1 through b.
-        kap = o[4 * (i - 1) + 4] == 1 ? 1 : -1
+        kap = o[4*(i-1)+4] == 1 ? 1 : -1
         M[i, ga][0] = get(M[i, ga], 0, 0) + 1
         M[i, gc][kap] = get(M[i, gc], kap, 0) - 1
         M[i, gover][kap] = get(M[i, gover], kap, 0) + 1
@@ -166,8 +166,8 @@ function alexander_polynomial(d::PlanarDiagram)::LaurentPoly
     # but for a given diagram a particular row/column choice can still be a
     # degenerate representative; try a small set of minors before declaring
     # the determinant (and hence the polynomial) zero.
-    row_choices = unique([1:minor_size, (n - minor_size + 1):n])
-    col_choices = unique([1:minor_size, (n_gens - minor_size + 1):n_gens])
+    row_choices = unique([1:minor_size, (n-minor_size+1):n])
+    col_choices = unique([1:minor_size, (n_gens-minor_size+1):n_gens])
     det_coeffs = Int[]
     shift = 0
     for rows in row_choices, cols in col_choices
@@ -185,7 +185,7 @@ function alexander_polynomial(d::PlanarDiagram)::LaurentPoly
         for (ri, i) in enumerate(rows), (cj, j) in enumerate(cols)
             coeffs = zeros(Int, poly_size)
             for (e, c) in M[i, j]
-                c != 0 && (coeffs[e + s + 1] += c)
+                c != 0 && (coeffs[e+s+1] += c)
             end
             PM[ri, cj] = coeffs
         end
@@ -201,7 +201,7 @@ function alexander_polynomial(d::PlanarDiagram)::LaurentPoly
     overall_shift = shift * minor_size
     poly = LaurentPoly()
     for (k, c) in enumerate(det_coeffs)
-        c != 0 && (poly[k - 1 - overall_shift] = c)
+        c != 0 && (poly[k-1-overall_shift] = c)
     end
     isempty(poly) && return LaurentPoly(0 => 1)
 
@@ -278,29 +278,29 @@ function conway_polynomial(d::PlanarDiagram)::LaurentPoly
     if max_exp >= 1
         S[2] = [0, 1]
     end
-    for k in 2:max_exp
+    for k = 2:max_exp
         wp = vcat([0], S[k])
-        r = zeros(Int, max(length(wp), length(S[k - 1])))
+        r = zeros(Int, max(length(wp), length(S[k-1])))
         for i in eachindex(wp)
             r[i] += wp[i]
         end
-        for i in eachindex(S[k - 1])
-            r[i] -= S[k - 1][i]
+        for i in eachindex(S[k-1])
+            r[i] -= S[k-1][i]
         end
-        S[k + 1] = r
+        S[k+1] = r
     end
 
     combined_w = [a0]
-    for k in 1:max_exp
+    for k = 1:max_exp
         ak = get(alex, k, 0)
         ak == 0 && continue
-        combined_w = _vec_add(combined_w, [ak * c for c in S[k + 1]])
+        combined_w = _vec_add(combined_w, [ak * c for c in S[k+1]])
     end
 
     Pz = Vector{Vector{Int}}(undef, length(combined_w))
     Pz[1] = [1]
-    for k in 2:length(combined_w)
-        Pz[k] = _vec_mul(Pz[k - 1], [2, 1])
+    for k = 2:length(combined_w)
+        Pz[k] = _vec_mul(Pz[k-1], [2, 1])
     end
 
     nabla = Int[]
@@ -311,7 +311,7 @@ function conway_polynomial(d::PlanarDiagram)::LaurentPoly
 
     result = LaurentPoly()
     for (k, c) in enumerate(nabla)
-        c != 0 && (result[2 * (k - 1)] = c)
+        c != 0 && (result[2*(k-1)] = c)
     end
     isempty(result) ? LaurentPoly(0 => 1) : result
 end
@@ -326,18 +326,18 @@ function _conway_from_antisymmetric(alex::LaurentPoly)::LaurentPoly
     if m_max >= 3
         D[3] = _vec_mul(D[1], [3, 0, 1])
     end
-    for m in 5:2:m_max
-        D[m] = _vec_sub(_vec_mul(w, D[m - 2]), D[m - 4])
+    for m = 5:2:m_max
+        D[m] = _vec_sub(_vec_mul(w, D[m-2]), D[m-4])
     end
     nabla = Int[]
-    for m in 1:2:m_max
+    for m = 1:2:m_max
         c = get(alex, div(m + 1, 2), 0)
         c == 0 && continue
         nabla = _vec_add(nabla, [c * x for x in D[m]])
     end
     result = LaurentPoly()
     for (i, c) in enumerate(nabla)
-        c != 0 && (result[i - 1] = c)
+        c != 0 && (result[i-1] = c)
     end
     isempty(result) ? LaurentPoly(0 => 0) : result
 end
